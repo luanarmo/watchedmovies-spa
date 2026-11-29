@@ -2,14 +2,13 @@ import { useState } from 'react'
 import { FaHeart, FaRegHeart } from 'react-icons/fa'
 import { TIERS, TIER_BG } from '../utils/tiers.js'
 import { PLACES } from '../utils/places.js'
+import { toLocalISODate } from '../utils/formatDate.js'
 
 export function ViewDetailsForm({ movie, initialValues, onClose, onSubmit }) {
     const isEdit = Boolean(initialValues)
     const [tier, setTier] = useState(movie.tier ?? null)
     const [showDetails, setShowDetails] = useState(isEdit)
     const [isFavorite, setIsFavorite] = useState(isEdit ? initialValues.is_favorite : false)
-
-    const getCurrentDate = () => new Date().toISOString().split('T')[0]
 
     const handleSubmit = (e) => {
         e.preventDefault()
@@ -51,7 +50,7 @@ export function ViewDetailsForm({ movie, initialValues, onClose, onSubmit }) {
                     type="date"
                     name="watched_date"
                     id="watched_date"
-                    defaultValue={isEdit ? initialValues.watched_date ?? '' : getCurrentDate()}
+                    defaultValue={isEdit ? initialValues.watched_date ?? '' : toLocalISODate()}
                     className="w-full min-h-[48px] md:min-h-0 p-2.5 border bg-dusty-grape-100 text-dusty-grape-900 border-dusty-grape-300 rounded-xl md:rounded focus:border-dusty-grape-500 focus:outline-none text-base md:text-sm transition-colors cursor-pointer"
                 />
             </div>

@@ -3,6 +3,7 @@ import { getProfile, updateProfile } from '../services/profile'
 import { getPosters, getYears, getWrappedImage } from '../services/watchedMoviesServices.js'
 import { SessionContext } from '../context/session.jsx'
 import { downloadBlob } from '../utils/download.js'
+import { toLocalISODate } from '../utils/formatDate.js'
 
 export const useProfile = () => {
     // Custom hook to fetch user profile
@@ -58,7 +59,7 @@ export const useProfile = () => {
             // Llamar al servicio para obtener el Blob
             const imageBlob = await getPosters({ access: session.access, year, order });
 
-            const currentDate = new Date().toISOString().split('T')[0]
+            const currentDate = toLocalISODate()
             downloadBlob(imageBlob, `collage-${currentDate}.jpeg`)
         } catch (e) {
             console.error(e)
@@ -80,7 +81,7 @@ export const useProfile = () => {
         try {
             setGeneratingWrapped(true)
             const image = await getWrappedImage({ access: session.access, year })
-            const currentDate = new Date().toISOString().split('T')[0]
+            const currentDate = toLocalISODate()
             downloadBlob(image, `wrapped-${currentDate}.png`)
 
         } catch (e) {
